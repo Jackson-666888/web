@@ -95,6 +95,20 @@ footer p{font:18px/1.8 var(--serif)}
 }
 
 [hidden]{display:none!important}
+/* 多页视图 */
+nav a[aria-current="page"]{color:var(--accent);text-decoration:underline;text-underline-offset:6px}
+.more-link{display:inline-block;margin-top:22px;font-size:15px;color:var(--accent)}
+.about-text p+p{margin-top:12px}
+.about-role,.about-more{display:none}
+body[data-page="home"] #articles li:nth-child(n+6){display:none}
+body[data-page="projects"] .intro,body[data-page="projects"] #articles,body[data-page="projects"] #about{display:none}
+body[data-page="articles"] .intro,body[data-page="articles"] #projects,body[data-page="articles"] #about{display:none}
+body[data-page="about"] .intro,body[data-page="about"] #projects,body[data-page="about"] #articles{display:none}
+body:not([data-page="home"]) #articles .more-link,body:not([data-page="home"]) #about .more-link{display:none}
+body:not([data-page="home"]) main>section:first-of-type,body:not([data-page="home"]) #articles,body:not([data-page="home"]) #about{border-top:0;margin-top:56px}
+body[data-page="about"] .about-role,body[data-page="about"] .about-more{display:block}
+body[data-page="about"] .about-role{font:700 22px/1.5 var(--serif);color:var(--ink)}
+
 #reader{max-width:680px;margin:0 auto;padding:38px 0 72px;overflow-wrap:anywhere}
 .back,.resources a,.prose a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
 .back{font-size:14px}
@@ -144,7 +158,7 @@ th{background:#ebe6db}
 }
 </style>
 </head><body id="home">
-<header><a href="#home" aria-label="返回首页"><strong>JZ</strong></a><nav aria-label="页内导航"><a href="#projects">项目</a><a href="#articles">文章</a><a href="#about">关于我</a></nav></header>
+<header><a href="#home" aria-label="返回首页"><strong>JZ</strong></a><nav aria-label="网站导航"><a href="#home" data-nav="home">首页</a><a href="#projects" data-nav="projects">项目</a><a href="#articles" data-nav="articles">文章</a><a href="#about" data-nav="about">关于我</a></nav></header>
 <div id="home-content">
 <main><div class="intro"><h1>Jackson Zheng</h1><div><strong>AI 产品经理</strong><p>大胆想象，理性思考，亲手创造。</p></div></div>
 <section id="projects"><h2><i>01</i>项目选集</h2><div class="cards">
@@ -164,8 +178,8 @@ th{background:#ebe6db}
 <li><a href="#article/top-layer-rules"><time datetime="2026-04-15">2026.04.15</time><span>给 Agent 定规矩，先定最上面那一层</span><small>Agent</small></a></li>
 <li><a href="#article/learning-curve"><time datetime="2026-03-25">2026.03.25</time><span>用好 AI 是练出来的，而且差距会自己放大</span><small>AI 学习</small></a></li>
 <li><a href="#article/upgrade-loss"><time datetime="2026-02-14">2026.02.14</time><span>模型每升级一次，都可能悄悄丢掉用户在乎的东西</span><small>产品体验</small></a></li>
-<li><a href="#article/toc-vs-tob"><time datetime="2026-01-13">2026.01.13</time><span>To C 和 To B 的 AI 产品，最该补的不是同一样东西</span><small>产品策略</small></a></li></ul></section></main>
-<footer id="about"><h2><i>03</i>关于我</h2><p>我喜欢把天马行空的想法变成现实：用想象力提出问题，用产品思维定义价值，用 AI 与代码探索实现方式。</p><section class="contact"><h3>联系方式</h3><div><a href="mailto:hi@jacksonzheng.com"><small>邮箱</small>hi@jacksonzheng.com</a><a href="https://www.xiaohongshu.com/user/profile/5ccd4b71000000001203e03c" target="_blank" rel="noopener noreferrer"><small>小红书</small>AI产品经理-JZ <span aria-hidden="true">↗</span></a></div></section></footer>
+<li><a href="#article/toc-vs-tob"><time datetime="2026-01-13">2026.01.13</time><span>To C 和 To B 的 AI 产品，最该补的不是同一样东西</span><small>产品策略</small></a></li></ul><a class="more-link" href="#articles">查看全部 13 篇文章 →</a></section></main>
+<footer id="about"><h2><i>03</i>关于我</h2><div class="about-text"><p class="about-role">Jackson Zheng / AI 产品经理 × 独立创造者</p><p>我喜欢把天马行空的想法变成现实：用想象力提出问题，用产品思维定义价值，用 AI 与代码探索实现方式。</p><p class="about-more">已参与智能短视频剪辑平台与宠物 App 相关工作。</p><a class="more-link" href="#about">了解更多 →</a></div><section class="contact"><h3>联系方式</h3><div><a href="mailto:hi@jacksonzheng.com"><small>邮箱</small>hi@jacksonzheng.com</a><a href="https://www.xiaohongshu.com/user/profile/5ccd4b71000000001203e03c" target="_blank" rel="noopener noreferrer"><small>小红书</small>AI产品经理-JZ <span aria-hidden="true">↗</span></a></div></section></footer>
 </div>
 <main id="reader" hidden></main>
 <script>
@@ -211,20 +225,26 @@ function showDetail(type,list,i){
   window.scrollTo(0,0);
 }
 
+function setPage(page){
+  document.body.dataset.page=page;
+  document.querySelectorAll('nav a[data-nav]').forEach(a=>{
+    if(a.dataset.nav===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+}
 function route(){
   const hash=location.hash.slice(1);
   const [type,id]=hash.split('/');
   const list=type==='project'?projects:type==='article'?articles:null;
   const i=list?list.findIndex(p=>p.id===id):-1;
-  if(i!==-1){showDetail(type,list,i);return}
-  document.title=siteTitle;
+  if(i!==-1){setPage(type==='project'?'projects':'articles');showDetail(type,list,i);return}
   reader.hidden=true;
   reader.replaceChildren();
   home.hidden=false;
   const section=hash==='writing'?'articles':hash;
-  if(['projects','articles','about'].includes(section)){
-    document.getElementById(section).scrollIntoView();
-  }else window.scrollTo(0,0);
+  const page=['projects','articles','about'].includes(section)?section:'home';
+  setPage(page);
+  document.title=page==='home'?siteTitle:({projects:'项目',articles:'文章',about:'关于我'})[page]+' — Jackson Zheng';
+  window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
 route();
