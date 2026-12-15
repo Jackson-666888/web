@@ -1,9 +1,12 @@
 import {lab,now,searchBox,topic,prose} from './src/sections.mjs';
 const index=[];
 const tags={'video-clip-sop':'开源','pet-diary':'自用','cardputer-adv':'真机验证'};
-import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,rmSync} from 'node:fs';
 import {data,covers,extras,thumbnails} from './src/content.mjs';
-const {projects,articles}=data;
+// 已下线的文章：正文保留在 content.mjs，不生成页面；想重新上线就从这里删掉对应 id
+const offline=['good-enough-trap','granularity','fix-process-first','business-model','top-layer-rules','learning-curve','upgrade-loss','toc-vs-tob'];
+offline.forEach(id=>rmSync('./articles/'+id,{recursive:true,force:true}));
+const projects=data.projects,articles=data.articles.filter(a=>!offline.includes(a.id));
 articles.sort((a,b)=>b.date.localeCompare(a.date));
 const host='https://jacksonzheng.com';
 const header=readFileSync('src/header.html','utf8');
@@ -96,6 +99,9 @@ function projectBody(p){
  <p>${p.solution}</p>${extras[p.id]||''}
  <h2>03 / ${ending}</h2><p>${p.metric}</p>`;
 }
+const related=l=>(l=l.filter(Boolean)).length?`<aside class="related"><small>延伸阅读</small>
+ ${l.map(a=>`<a href="${path(a)}">${a.title} ↗</a>`).join('')}
+ </aside>`:'';
 for(const list of [projects,articles])list.forEach((p,i)=>{
  const article=!!p.date,section=article?'articles':'projects',label=article?'文章':'项目';
  const adjacent=(a,next)=>a?`<a class="${next?'next':'prev'}" href="${path(a)}"><small>${next?'下一':'上一'}${article?'篇':'个项目'}</small>${a.title}</a>`:'';
@@ -103,9 +109,7 @@ for(const list of [projects,articles])list.forEach((p,i)=>{
  <article><div class="meta">${p.tag}${article?' / '+p.date+' / 约 '+minutes(p):''}</div>
  <h1>${p.title}</h1><p class="lead">${p.intro}</p>
  <div class="prose">${article?prose(p):projectBody(p)}</div></article>
- <aside class="related"><small>延伸阅读</small>
- ${(article?[projects[{'what-not-to-do':0,'task-not-model':2,'top-layer-rules':0,'upgrade-loss':1,'granularity':1,'fix-process-first':0,'learning-curve':2}[p.id]],articles.find(a=>a!==p&&topic(a)===topic(p)&&a!==list[i+1]&&a!==list[i-1])]:[articles.find(a=>a.id===['what-not-to-do','upgrade-loss','task-not-model'][i])]).filter(Boolean).map(a=>`<a href="${path(a)}">${a.title} ↗</a>`).join('')}
- </aside><div class="share"><a href="/about/">Jackson Zheng ↗</a><button class="copy" hidden aria-live="polite">复制链接</button></div>
+ ${related(article?[projects[{'what-not-to-do':0,'task-not-model':2,'top-layer-rules':0,'upgrade-loss':1,'granularity':1,'fix-process-first':0,'learning-curve':2}[p.id]],(far=>far.find(a=>topic(a)===topic(p))||far[0])(articles.filter(a=>a!==p&&a!==list[i+1]&&a!==list[i-1]))]:[articles.find(a=>a.id===['what-not-to-do','upgrade-loss','task-not-model'][i])])}<div class="share"><a href="/about/">Jackson Zheng ↗</a><button class="copy" hidden aria-live="polite">复制链接</button></div>
  <nav class="pager" aria-label="相邻内容">${adjacent(list[i-1],false)}${adjacent(list[i+1],true)}</nav>
  <script>const copy=document.querySelector('.copy');copy.hidden=false;copy.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);copy.textContent='已复制 ✓';setTimeout(()=>copy.textContent='复制链接',2000)}catch{prompt('请复制链接',location.href)}}</script>`,p);
 });
