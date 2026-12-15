@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实验室 — Jackson Zheng</title><meta name="description" content="亲手试试语音草稿、审片授权和猫咪体重计算。">
+<link rel="canonical" href="https://jacksonzheng.com/lab/"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Jackson Zheng 的文章">
+<meta property="og:type" content="website"><meta property="og:url" content="https://jacksonzheng.com/lab/">
+<meta property="og:title" content="实验室 — Jackson Zheng"><meta property="og:description" content="亲手试试语音草稿、审片授权和猫咪体重计算。">
+<meta property="og:image" content="https://jacksonzheng.com/lab/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"实验室 — Jackson Zheng","description":"亲手试试语音草稿、审片授权和猫咪体重计算。","url":"https://jacksonzheng.com/lab/","author":{"@type":"Person","name":"Jackson Zheng","url":"https://jacksonzheng.com/about/","jobTitle":"AI 产品经理"}}</script>
+
+<script>try{document.documentElement.dataset.theme=localStorage.jzTheme||'light'}catch{}</script>
+<link rel="stylesheet"  href="/src/style.css">
+</head><body id="top" data-page="lab">
+<header>
+<nav aria-label="网站导航">
+<a href="/" class="logo" aria-label="返回首页">JZ</a>
+<a href="/" data-nav="home">首页</a><a href="/projects/" data-nav="projects">项目</a>
+<a href="/lab/" data-nav="lab" aria-current="page">实验室</a><a href="/now/" data-nav="now">近况</a><a href="/articles/" data-nav="articles">文章</a><a href="/about/" data-nav="about">关于我</a>
+</nav>
+<div class="tools" hidden><button id="find">搜索 <kbd>⌘ K</kbd></button><button id="night" aria-label="切换深色模式">◐</button></div><address><a href="mailto:hi@jacksonzheng.com">hi@jacksonzheng.com</a><a href="https://www.xiaohongshu.com/user/profile/5ccd4b71000000001203e03c" target="_blank" rel="noopener noreferrer">小红书 AI产品经理-JZ ↗</a></address>
+</header>
+<main><section class="collection notebook">
+<div class="section-head"><h1>实验室</h1><small>LAB / 03</small></div>
+<noscript>启用 JavaScript 后就能操作下方实验。<style>.bench{display:none}.experiment{grid-template-columns:1fr}</style></noscript><p class="opening">在这里试试三个产品里的小设计。</p>
+<section class="experiment"><div><small>01 / CARDPUTER</small><h2>听错一个字，怎么办？</h2>
+<p>遥控器曾把“单片机”听错。于是我让转写结果先停在草稿里，等人按下 Enter。试着修正这条示例。</p><a href="/projects/cardputer-adv/">看真机验证 ↗</a></div>
+<form class="bench" id="draft"><label for="speech">模拟转写 · 请把“单片鸡”改成“单片机”</label>
+<input id="speech" required maxlength="80" value="帮我查一下单片鸡的型号"><button>确认草稿 ↵</button> <button type="reset">重来</button><output>仅在本页模拟，不会发送消息。</output></form></section>
+<section class="experiment"><div><small>02 / REELOPS</small><h2>剪完了，就能发吗？</h2>
+<p>在影流里，剪辑和发布是两个独立的决定。即使 AI 已经生成成片，也需要人看过、授权，再安排发布时间。</p><a href="/projects/video-clip-sop/">看影流工作流 ↗</a></div>
+<div class="bench" id="review"><small>模拟工作台 / 访谈片段 01</small>
+<label><input type="checkbox"> 我已看过成片</label><label><input type="checkbox" disabled> 我同意定时发布</label>
+<output>等待审片 · 尚未排期</output></div></section>
+<section class="experiment"><div><small>03 / PET DIARY</small><h2>抱着猫，也能称体重</h2><p>猫很少肯在秤上安静地站几秒。抱着它称一次，再自己称一次，就能记下它的体重。</p><a href="/projects/pet-diary/">看宠物日记 ↗</a></div>
+<div class="bench" id="weight"><small>试算 · 单位 kg</small><div class="pair"><label>人和猫<input type="number" value="64.3" step="0.1" min="0"></label><label>人<input type="number" value="60" step="0.1" min="0"></label></div><output>猫咪体重 4.3 kg</output></div></section>
+</section></main>
+<footer>
+<span>© 2026 Jackson Zheng</span>
+<nav aria-label="联系方式"><a href="mailto:hi@jacksonzheng.com">Email ↗</a><a href="https://github.com/Jackson-666888">GitHub ↗</a><a href="https://www.xiaohongshu.com/user/profile/5ccd4b71000000001203e03c">小红书 ↗</a></nav>
+<div class="hello"><button hidden id="cats" aria-label="和闹闹、福福打招呼">/ᐠ｡ꞈ｡ᐟ&#92;</button><span id="meow" aria-live="polite"></span></div>
+</footer><dialog id="finder" aria-label="站内搜索"><form method="dialog"><input type="search" placeholder="搜索项目、文章和实验…" aria-label="搜索关键词" autofocus><button>关闭</button></form><div class="results"></div></dialog>
+<dialog id="zoom" aria-label="图片预览"><form method="dialog"><button>关闭</button></form><img alt=""></dialog><script src="/src/site.js" defer></script></body></html>

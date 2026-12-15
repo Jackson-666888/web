@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>影流 ReelOps — Jackson Zheng</title><meta name="description" content="把课程、直播、访谈的长录像，交给 AI 剪成竖屏短视频并定时发布。">
+<link rel="canonical" href="https://jacksonzheng.com/projects/video-clip-sop/"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Jackson Zheng 的文章">
+<meta property="og:type" content="website"><meta property="og:url" content="https://jacksonzheng.com/projects/video-clip-sop/">
+<meta property="og:title" content="影流 ReelOps — Jackson Zheng"><meta property="og:description" content="把课程、直播、访谈的长录像，交给 AI 剪成竖屏短视频并定时发布。">
+<meta property="og:image" content="https://jacksonzheng.com/projects/video-clip-sop/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"影流 ReelOps — Jackson Zheng","description":"把课程、直播、访谈的长录像，交给 AI 剪成竖屏短视频并定时发布。","url":"https://jacksonzheng.com/projects/video-clip-sop/","author":{"@type":"Person","name":"Jackson Zheng","url":"https://jacksonzheng.com/about/","jobTitle":"AI 产品经理"}}</script>
+
+<script>try{document.documentElement.dataset.theme=localStorage.jzTheme||'light'}catch{}</script>
+<link rel="stylesheet"  href="/src/style.css">
+</head><body id="top" data-page="projects">
+<header>
+<nav aria-label="网站导航">
+<a href="/" class="logo" aria-label="返回首页">JZ</a>
+<a href="/" data-nav="home">首页</a><a href="/projects/" data-nav="projects" aria-current="page">项目</a>
+<a href="/lab/" data-nav="lab">实验室</a><a href="/now/" data-nav="now">近况</a><a href="/articles/" data-nav="articles">文章</a><a href="/about/" data-nav="about">关于我</a>
+</nav>
+<div class="tools" hidden><button id="find">搜索 <kbd>⌘ K</kbd></button><button id="night" aria-label="切换深色模式">◐</button></div><address><a href="mailto:hi@jacksonzheng.com">hi@jacksonzheng.com</a><a href="https://www.xiaohongshu.com/user/profile/5ccd4b71000000001203e03c" target="_blank" rel="noopener noreferrer">小红书 AI产品经理-JZ ↗</a></address>
+</header>
+<main id="reader"><a class="back" href="/projects/">← 全部项目</a>
+ <article><div class="meta">AGENT / VIDEO / OPEN SOURCE</div>
+ <h1>影流 ReelOps</h1><p class="lead">把课程、直播、访谈的长录像，交给 AI 剪成竖屏短视频并定时发布。</p>
+ <div class="prose"><figure class="cover"><svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g transform="rotate(-7 150 90)"><rect x="46" y="25" width="208" height="130" rx="7" fill="#20172e" stroke="#f5e7ff" stroke-width="2"/><rect x="56" y="35" width="39" height="110" fill="#44325b"/><text x="109" y="65" font-size="13" fill="#fff">LONG → SHORT.</text><rect x="109" y="82" width="132" height="32" rx="3" fill="#614989"/><path d="M116 92H227M116 102H195" stroke="#d8c9e8" stroke-width="2"/><circle cx="229" cy="130" r="8" fill="#f09ed5"/></g></svg></figure><p class="resources"><a href="https://jackson-666888.github.io/video-clip-sop/">项目官网 ↗</a><a href="https://github.com/Jackson-666888/video-clip-sop">GitHub 仓库 ↗</a></p>
+ <div class="decision"><strong>设计取舍</strong>选片可以交给 AI，发布权留给人。即使视频已经剪好，也要有人看过、授权，才能进入定时发布队列。</div>
+ <h2>01 / 为什么做</h2><p>长录像剪成短视频要转写、选片、剪辑、写文案、做封面、发布，全靠人工很耗时；交给 AI 又怕它乱发、乱改，出了问题也没处追查。</p>
+ <h2>02 / 怎么用</h2><div class="steps"><span>长录像</span> → <span>AI 选片与剪辑</span> → <span>人工审片</span> → <span>授权定时发布</span></div>
+ <p>一套给人和 AI 一起用的本地工作流：AI 负责整理、转写、选片、剪辑、文案、封面和定时发布；挑选、看片、授权发布、同意改标准这几个关卡必须人工确认，并由唯一的写库入口把关。只定时、绝不立即发布；状态全部记在本机 SQLite，每次修改都留痕；配套本地工作台网页，可以切换 Claude Code、Codex、Cursor CLI 等驱动 AI。</p>
+ <h2>03 / 发布后的反馈</h2><p>发布后回采播放、完播、点赞等数据，反过来提出修改选题、文案、剪辑标准的建议，由人工同意后生效。工程上有 8 项单元测试和 GitHub Actions 自动检查，自检 143 项。</p></div></article>
+ <aside class="related"><small>延伸阅读</small>
+ <a href="/articles/what-not-to-do/">Agent 越能干，需求就越要写清“不许做什么” ↗</a>
+ </aside><div class="share"><a href="/about/">Jackson Zheng ↗</a><button class="copy" hidden aria-live="polite">复制链接</button></div>
+ <nav class="pager" aria-label="相邻内容"><a class="next" href="/projects/pet-diary/"><small>下一个项目</small>宠物日记 App</a></nav>
+ <script>const copy=document.querySelector('.copy');copy.hidden=false;copy.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);copy.textContent='已复制 ✓';setTimeout(()=>copy.textContent='复制链接',2000)}catch{prompt('请复制链接',location.href)}}</script></main>
+<footer>
+<span>© 2026 Jackson Zheng</span>
+<nav aria-label="联系方式"><a href="mailto:hi@jacksonzheng.com">Email ↗</a><a href="https://github.com/Jackson-666888">GitHub ↗</a><a href="https://www.xiaohongshu.com/user/profile/5ccd4b71000000001203e03c">小红书 ↗</a></nav>
+<div class="hello"><button hidden id="cats" aria-label="和闹闹、福福打招呼">/ᐠ｡ꞈ｡ᐟ&#92;</button><span id="meow" aria-live="polite"></span></div>
+</footer><dialog id="finder" aria-label="站内搜索"><form method="dialog"><input type="search" placeholder="搜索项目、文章和实验…" aria-label="搜索关键词" autofocus><button>关闭</button></form><div class="results"></div></dialog>
+<dialog id="zoom" aria-label="图片预览"><form method="dialog"><button>关闭</button></form><img alt=""></dialog><script src="/src/site.js" defer></script></body></html>

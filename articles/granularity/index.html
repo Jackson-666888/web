@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 好不好用，取决于你给的“颗粒度”对不对 — Jackson Zheng</title><meta name="description" content="觉得 AI 笨，多数时候不是模型不行，而是你给出去的东西和它在这个任务上的能力错配了。颗粒度不是一种固定的“提示词风格”，而是一个要按任务、按模型版本反复校准的参数。">
+<link rel="canonical" href="https://jacksonzheng.com/articles/granularity/"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Jackson Zheng 的文章">
+<meta property="og:type" content="article"><meta property="og:url" content="https://jacksonzheng.com/articles/granularity/">
+<meta property="og:title" content="AI 好不好用，取决于你给的“颗粒度”对不对 — Jackson Zheng"><meta property="og:description" content="觉得 AI 笨，多数时候不是模型不行，而是你给出去的东西和它在这个任务上的能力错配了。颗粒度不是一种固定的“提示词风格”，而是一个要按任务、按模型版本反复校准的参数。">
+<meta property="og:image" content="https://jacksonzheng.com/articles/granularity/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 好不好用，取决于你给的“颗粒度”对不对","description":"觉得 AI 笨，多数时候不是模型不行，而是你给出去的东西和它在这个任务上的能力错配了。颗粒度不是一种固定的“提示词风格”，而是一个要按任务、按模型版本反复校准的参数。","datePublished":"2026-06-23","author":{"@type":"Person","name":"Jackson Zheng","url":"https://jacksonzheng.com/about/","jobTitle":"AI 产品经理"},"url":"https://jacksonzheng.com/articles/granularity/","image":"https://jacksonzheng.com/articles/granularity/cover.jpg"}</script>
+
+<script>try{document.documentElement.dataset.theme=localStorage.jzTheme||'light'}catch{}</script>
+<link rel="stylesheet"  href="/src/style.css">
+</head><body id="top" data-page="articles">
+<header>
+<nav aria-label="网站导航">
+<a href="/" class="logo" aria-label="返回首页">JZ</a>
+<a href="/" data-nav="home">首页</a><a href="/projects/" data-nav="projects">项目</a>
+<a href="/lab/" data-nav="lab">实验室</a><a href="/now/" data-nav="now">近况</a><a href="/articles/" data-nav="articles" aria-current="page">文章</a><a href="/about/" data-nav="about">关于我</a>
+</nav>
+<div class="tools" hidden><button id="find">搜索 <kbd>⌘ K</kbd></button><button id="night" aria-label="切换深色模式">◐</button></div><address><a href="mailto:hi@jacksonzheng.com">hi@jacksonzheng.com</a><a href="https://www.xiaohongshu.com/user/profile/5ccd4b71000000001203e03c" target="_blank" rel="noopener noreferrer">小红书 AI产品经理-JZ ↗</a></address>
+</header>
+<main id="reader"><a class="back" href="/articles/">← 全部文章</a>
+ <article><div class="meta">AI 协作 / 2026.06.23 / 约 5 分钟</div>
+ <h1>AI 好不好用，取决于你给的“颗粒度”对不对</h1><p class="lead">觉得 AI 笨，多数时候不是模型不行，而是你给出去的东西和它在这个任务上的能力错配了。颗粒度不是一种固定的“提示词风格”，而是一个要按任务、按模型版本反复校准的参数。</p>
+ <div class="prose"><details class="toc"><summary>本文目录 · 6 节</summary><a href="#part-1">一、“AI 很笨”常常是错配，不是能力不足</a><a href="#part-2">二、颗粒度有三层</a><a href="#part-3">三、能力要按任务判断，不能按模型判断</a><a href="#part-4">四、每换一次模型，都要重新校准</a><a href="#part-5">五、两种错配的代价不一样</a><a href="#part-6">参考</a></details><p>“为什么同一个 AI，别人用着像专家，我用着像实习生？”</p><p>一个常见的答案是“你提示词写得不好”。我觉得这个答案只说对了一半。很多时候问题不在于写得好不好，而在于<strong>写得粗还是细</strong>——你给出去的是一步步的指令，还是一个目标，还是一个方向。给的颗粒度和 AI 在这个任务上的能力对不上，再精致的提示词也会翻车。</p><h2 id="part-1">一、“AI 很笨”常常是错配，不是能力不足</h2><p>卡兹克 2026 年 6 月写过一次很典型的翻车。[1] 他想重构自己资讯站的新闻聚簇机制：知道想要的效果——热点爆发时相关新闻聚成一簇，语义相近但不是同一件事的要拆开——但不知道该用什么算法实现，于是只能给 AI 一段目标，让它自己调研、回测、实现。结果在这种“只有模糊目标没有明确任务的事情上，全面崩盘”：方案漏洞多，一被追问就改口，折腾了一整天。[1]</p><p>他的反思不是“这个模型不行”，而是：“不同能力的AI，你得用不同的管理方式。跟管人，是一模一样的。”[1] 他把问题归结为一次错配：给的是需要对方自己拆解的目标，但这个模型在这个任务上需要的是更接近逐步指引的东西；“这个人其实并不是不行，只是你的预期和他的承接能力之间差了一层”。[1]</p><p>我认为这个视角很重要，因为它把“AI 好不好用”从一个关于模型的判断，变成了一个关于<strong>匹配</strong>的判断。同一个模型，换一种给法，结果可能完全不同。</p><h2 id="part-2">二、颗粒度有三层</h2><p>卡兹克借用管理经验，把“给出去的东西”分成三层：[1]</p><div class="tbl"><table><thead><tr><th>层级</th><th>给什么</th><th>适合什么时候</th></tr></thead><tbody><tr><td>执行层</td><td>每一步怎么做</td><td>对方在这个任务上还不熟，需要清单</td></tr><tr><td>策略层</td><td>目标 + 约束</td><td>对方能自己拆解，只需要知道要什么、不能碰什么</td></tr><tr><td>愿景层</td><td>方向</td><td>对方足够强，能反过来给你出方案</td></tr></tbody></table></div><p>他的提醒是双向的：执行层的指令给了一个很强的对象，对方会觉得你在微操；愿景层的方向给了一个还没上手的对象，对方会不知道从哪下手。[1] 他还特别强调了前提：同一套管理哲学，“对不同能力的人，效果天差地别”。[1]</p><p>这张表最有用的地方，是它给了一个排查顺序：<strong>AI 的结果不对时，先别急着改措辞，先问自己给的是哪一层，对方在这个任务上接得住哪一层。</strong></p><h2 id="part-3">三、能力要按任务判断，不能按模型判断</h2><p>在这个框架上，我想加的第一个判断是：<strong>“这个模型能接住哪一层”不是一个固定答案，而是要按任务来看。</strong></p><p>卡兹克在反思时用了一个很准确的说法：那个模型“在这个任务的维度上”，需要的是更接近执行层的指引。[1] 这个限定词很关键。同一个模型，在写代码这类结果容易验证的任务上，可能接得住策略层的目标；换到开放式研究、没有标准答案的任务上，可能就只能接执行层。</p><p>由此可以推出一个具体的做法：与其给模型贴一个“强”或“弱”的总标签，不如为“模型 × 任务类型”建一张自己的经验表。假设你常用 AI 做三类事——写文案、整理数据、做调研——那就分别记下：这三类事各自给到哪一层效果最好。</p><h2 id="part-4">四、每换一次模型，都要重新校准</h2><p>第二个判断是：<strong>颗粒度会过期。</strong></p><p>模型几个月就换一代。上个版本需要手把手的任务，新版本可能给个方向就够了；反过来，为了省钱换成一个更便宜的模型，原来一句话就能交代清楚的事，可能就要拆成步骤。如果颗粒度是一种固定的写作习惯，它一定会在某次换模型之后变得不合适。</p><p>所以我会把颗粒度当成一个参数，而不是一种风格：每次换模型，先拿两三个熟悉的任务，用不同的颗粒度各试一次，再决定日常怎么写。这个动作很小，但能避免一个很常见的误判——把“给法不对”误认为“新模型变笨了”。</p><h2 id="part-5">五、两种错配的代价不一样</h2><p>最后一个判断，是关于该往哪边偏。</p><p>给得太粗（对弱的对象给目标），代价是返工、跑偏、浪费时间，这种代价看得见；给得太细（对强的对象给步骤），代价是你把它本来能给出的更好方案堵死了，这种代价看不见。<strong>看得见的代价会被纠正，看不见的会一直留着。</strong> 所以我推测，随着模型越来越强，更多人会犯后一种错：把能当合伙人的模型当成了打字员，还觉得一切正常。</p><p>我的建议是：在拿不准的时候，先往粗一点给，配上清楚的约束，再根据结果决定要不要拆细。这样即使错了，也是能被发现的错。</p><p>卡兹克在文章结尾把这件事推得更远：当模型都能接住策略层的目标，人会被一路推向“选择”而不是“计算”的位置——“计算有最优解，选择没有”。[1] 这个方向我认同，但对大多数人来说，更现实的一步是先学会在三层之间切换：知道什么时候该把话说细，什么时候该放手。这本身就是一种越来越值钱的能力。</p><div class="refs"><h2 id="part-6">参考</h2><ol><li>数字生命卡兹克《AI用得好不好，跟你会不会管人，我觉得越来越是同一件事》，2026-06-22（腾讯新闻，作者本人账号发布）：<a href="https://view.inews.qq.com/a/20260622A0524P00" target="_blank" rel="noopener">https://view.inews.qq.com/a/20260622A0524P00</a></li></ol></div></div></article>
+ <aside class="related"><small>延伸阅读</small>
+ <a href="/projects/pet-diary/">宠物日记 App ↗</a><a href="/articles/task-not-model/">选 AI，别问“哪个模型最强”，要问“哪些活能放手” ↗</a>
+ </aside><div class="share"><a href="/about/">Jackson Zheng ↗</a><button class="copy" hidden aria-live="polite">复制链接</button></div>
+ <nav class="pager" aria-label="相邻内容"><a class="prev" href="/articles/good-enough-trap/"><small>上一篇</small>真正危险的不是某个职业，而是“还凑合”的工作状态</a><a class="next" href="/articles/fix-process-first/"><small>下一篇</small>写代码不再是瓶颈之后，最该先改的是流程，不是工具</a></nav>
+ <script>const copy=document.querySelector('.copy');copy.hidden=false;copy.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);copy.textContent='已复制 ✓';setTimeout(()=>copy.textContent='复制链接',2000)}catch{prompt('请复制链接',location.href)}}</script></main>
+<footer>
+<span>© 2026 Jackson Zheng</span>
+<nav aria-label="联系方式"><a href="mailto:hi@jacksonzheng.com">Email ↗</a><a href="https://github.com/Jackson-666888">GitHub ↗</a><a href="https://www.xiaohongshu.com/user/profile/5ccd4b71000000001203e03c">小红书 ↗</a></nav>
+<div class="hello"><button hidden id="cats" aria-label="和闹闹、福福打招呼">/ᐠ｡ꞈ｡ᐟ&#92;</button><span id="meow" aria-live="polite"></span></div>
+</footer><dialog id="finder" aria-label="站内搜索"><form method="dialog"><input type="search" placeholder="搜索项目、文章和实验…" aria-label="搜索关键词" autofocus><button>关闭</button></form><div class="results"></div></dialog>
+<dialog id="zoom" aria-label="图片预览"><form method="dialog"><button>关闭</button></form><img alt=""></dialog><script src="/src/site.js" defer></script></body></html>

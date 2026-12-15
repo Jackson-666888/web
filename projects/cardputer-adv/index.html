@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cardputer 体感键鼠与语音遥控 — Jackson Zheng</title><meta name="description" content="把一台卡片大小的 M5Stack Cardputer ADV 做了两版：先改成歪一歪就能移动光标的体感键鼠，再改成用语音控制电脑上 Grok Bot 的遥控器。">
+<link rel="canonical" href="https://jacksonzheng.com/projects/cardputer-adv/"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Jackson Zheng 的文章">
+<meta property="og:type" content="website"><meta property="og:url" content="https://jacksonzheng.com/projects/cardputer-adv/">
+<meta property="og:title" content="Cardputer 体感键鼠与语音遥控 — Jackson Zheng"><meta property="og:description" content="把一台卡片大小的 M5Stack Cardputer ADV 做了两版：先改成歪一歪就能移动光标的体感键鼠，再改成用语音控制电脑上 Grok Bot 的遥控器。">
+<meta property="og:image" content="https://jacksonzheng.com/projects/cardputer-adv/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Cardputer 体感键鼠与语音遥控 — Jackson Zheng","description":"把一台卡片大小的 M5Stack Cardputer ADV 做了两版：先改成歪一歪就能移动光标的体感键鼠，再改成用语音控制电脑上 Grok Bot 的遥控器。","url":"https://jacksonzheng.com/projects/cardputer-adv/","author":{"@type":"Person","name":"Jackson Zheng","url":"https://jacksonzheng.com/about/","jobTitle":"AI 产品经理"}}</script>
+
+<script>try{document.documentElement.dataset.theme=localStorage.jzTheme||'light'}catch{}</script>
+<link rel="stylesheet"  href="/src/style.css">
+</head><body id="top" data-page="projects">
+<header>
+<nav aria-label="网站导航">
+<a href="/" class="logo" aria-label="返回首页">JZ</a>
+<a href="/" data-nav="home">首页</a><a href="/projects/" data-nav="projects" aria-current="page">项目</a>
+<a href="/lab/" data-nav="lab">实验室</a><a href="/now/" data-nav="now">近况</a><a href="/articles/" data-nav="articles">文章</a><a href="/about/" data-nav="about">关于我</a>
+</nav>
+<div class="tools" hidden><button id="find">搜索 <kbd>⌘ K</kbd></button><button id="night" aria-label="切换深色模式">◐</button></div><address><a href="mailto:hi@jacksonzheng.com">hi@jacksonzheng.com</a><a href="https://www.xiaohongshu.com/user/profile/5ccd4b71000000001203e03c" target="_blank" rel="noopener noreferrer">小红书 AI产品经理-JZ ↗</a></address>
+</header>
+<main id="reader"><a class="back" href="/projects/">← 全部项目</a>
+ <article><div class="meta">HARDWARE / ESP32-S3 / GROK BOT</div>
+ <h1>Cardputer 体感键鼠与语音遥控</h1><p class="lead">把一台卡片大小的 M5Stack Cardputer ADV 做了两版：先改成歪一歪就能移动光标的体感键鼠，再改成用语音控制电脑上 Grok Bot 的遥控器。</p>
+ <div class="prose"><figure class="cover"><img alt="M5Stack Cardputer ADV 卡片电脑，带 56 键键盘和小屏幕（图片来自 M5Stack 官方）" src="/media/adv/cardputer.webp" width="800" height="591"><figcaption>TILT = CURSOR · PUSH TO TALK · GROK BOT CONTROL</figcaption></figure>
+ <div class="decision"><strong>设计取舍</strong>真机测试时，语音识别把“单片机”听错了。我保留了草稿确认这一步，按下 Enter 才会把指令发给 Grok Bot。</div>
+ <h2>01 / 为什么做</h2><p>第一版想把这台卡片电脑变成随手可用的无线键鼠：不用方向键一格一格挪光标，机身一歪，光标就跟着走。难点不在代码，而在装环境、数据线不能传数据、进不了下载模式这些小坑，还有多台设备同名、容易连错。第二版想解决另一件事：离开键盘时也能用语音给电脑上的 Grok Bot 派活，但又不能让转错的字直接发出去。</p>
+ <h2>02 / 怎么用</h2><div class="steps"><span>按住说话</span> → <span>本地转写</span> → <span>核对草稿</span> → <span>确认发送</span> → <span>屏幕看回复</span></div>
+ <p>第一版基于开源项目 think2do/Bluetooth-Keyboard-Mouse-Emulator（MIT 协议）改造：在 VS Code 里用 PlatformIO 编译，关机后按住 G0 插线进入下载模式再烧录。蓝牙名改成带编号的 M5-Mouse-编号并显示在屏幕顶部，开机默认选蓝牙，删掉了按原说明烧录会导致无法启动的预编译文件，并写了上手说明和排错表。机身倾斜就能移动光标，Enter 是左键，按 G0 切换成键盘。<br><br>第二版由我提需求和验收，Codex 改写固件和电脑端服务：按住 Fn+空格说中文，录音经 WiFi 传到 Mac，本地 Whisper 模型转写后填进 Grok Bot 的输入框。程序先核对草稿内容，在设备上按 Enter 才发送，回复再传回设备屏幕，用 ; 和 . 前后翻页。</p><figure class="adv-spec"><img src="/media/adv/spec.webp" alt="Cardputer ADV 硬件标注图：ESP32-S3、1.14 英寸屏、56 键键盘、麦克风、扬声器、IMU" width="900" height="900" loading="lazy"><figcaption>Cardputer ADV 硬件一览（图片来自 M5Stack 官方文档）</figcaption></figure>
+ <h2>03 / 真机验证</h2><p>语音版在 2026-11-28 用真机走通完整流程：拔掉 USB 用电池录音，转写，草稿进入输入框，在设备上按 Enter 发送，收到回复并显示在设备上；长回复分页和双向翻页也在真机上测过。改造前备份了设备原来完整的 8MB 固件，可以随时恢复。测试中出现过一次把「单片机」转写错，所以发送前保留人工核对草稿这一步。</p></div></article>
+ <aside class="related"><small>延伸阅读</small>
+ <a href="/articles/task-not-model/">选 AI，别问“哪个模型最强”，要问“哪些活能放手” ↗</a>
+ </aside><div class="share"><a href="/about/">Jackson Zheng ↗</a><button class="copy" hidden aria-live="polite">复制链接</button></div>
+ <nav class="pager" aria-label="相邻内容"><a class="prev" href="/projects/pet-diary/"><small>上一个项目</small>宠物日记 App</a></nav>
+ <script>const copy=document.querySelector('.copy');copy.hidden=false;copy.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);copy.textContent='已复制 ✓';setTimeout(()=>copy.textContent='复制链接',2000)}catch{prompt('请复制链接',location.href)}}</script></main>
+<footer>
+<span>© 2026 Jackson Zheng</span>
+<nav aria-label="联系方式"><a href="mailto:hi@jacksonzheng.com">Email ↗</a><a href="https://github.com/Jackson-666888">GitHub ↗</a><a href="https://www.xiaohongshu.com/user/profile/5ccd4b71000000001203e03c">小红书 ↗</a></nav>
+<div class="hello"><button hidden id="cats" aria-label="和闹闹、福福打招呼">/ᐠ｡ꞈ｡ᐟ&#92;</button><span id="meow" aria-live="polite"></span></div>
+</footer><dialog id="finder" aria-label="站内搜索"><form method="dialog"><input type="search" placeholder="搜索项目、文章和实验…" aria-label="搜索关键词" autofocus><button>关闭</button></form><div class="results"></div></dialog>
+<dialog id="zoom" aria-label="图片预览"><form method="dialog"><button>关闭</button></form><img alt=""></dialog><script src="/src/site.js" defer></script></body></html>
